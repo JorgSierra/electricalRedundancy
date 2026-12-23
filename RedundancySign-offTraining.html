@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redundancy sign-off training</title>
+<meta name="claude:search" content="Beginner training on data center power redundancy: 2N, N+1 parallel, N+1 block (catcher), N+1 isolated parallel and distributed redundant. Each system has a drawing with buttons that break a part and show the new load on every UPS. Includes a failover calculator and spoken sign-off practice questions with hidden answers. Bold yellow and white study guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171b);--ink:light-dark(#111,#f3f3f0);--soft:light-dark(#efefec,#23262c);--live:light-dark(#0a5cff,#6ea6ff);--fill:light-dark(#a9ccff,#234f96);--bad:light-dark(#d01f36,#ff6b78);--badfill:light-dark(#ffc4ca,#7a1f2b);--dead:light-dark(#8b8b88,#7d818a);--b:light-dark(#b34700,#ff9d57);--c:light-dark(#7a2bb8,#c792f5);--y:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}h1,h2,h3,p{margin:0 0 14px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800}h2{font-size:clamp(28px,4.5vw,40px);line-height:1.08;font-weight:800}h3{font-size:19px;line-height:1.25}
+p,li{max-width:66ch}ul,ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.y{background:var(--y);color:#111}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font:600 13px Archivo,system-ui,sans-serif}
+button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--live);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:center}
+header svg text{fill:#111}
+nav{display:flex;gap:18px;overflow-x:auto;background:#111;padding:0 max(5vw,16px)}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 0}
+</style>
+<header class="y"><div class="in"><div>
+<h1>Bring a spare, so the computers never go dark</h1>
+<p>That's all redundancy is. The five systems here are five ways to organize the spare. Learn where the spare sits and you can answer almost any sign-off question.</p></div>
+<svg viewBox="0 0 360 205" role="img" aria-label="Four batteries are needed, called N. A fifth battery is the spare, called plus one.">
+<g fill="#fff" stroke="#111" stroke-width="3"><path d="M22 40h50v76H22zM86 40h50v76H86zM150 40h50v76h-50zM214 40h50v76h-50z"/><path d="M36 32h22v8H36zM100 32h22v8h-22zM164 32h22v8h-22zM228 32h22v8h-22z" fill="#111"/></g>
+<path d="M294 40h50v76h-50z" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><path d="M308 32h22v8h-22z" fill="#111"/>
+<g fill="#0a5cff"><path d="M28 60h38v50H28zM92 60h38v50H92zM156 60h38v50h-38zM220 60h38v50h-38z"/></g>
+<path d="M22 128v10h242v-10M294 128v10h50v-10" fill="none" stroke="#111" stroke-width="3"/>
+<text x="143" y="162" text-anchor="middle" style="font-size:19px;font-weight:800">N = 4 needed</text><text x="319" y="162" text-anchor="middle" style="font-size:19px;font-weight:800">+1</text>
+<text x="143" y="184" text-anchor="middle" style="font-size:14px">enough to do the job</text><text x="319" y="184" text-anchor="middle" style="font-size:14px">spare</text></svg>
+</div></header>
+<nav aria-label="Sections"><a href="#words">Words</a><a href="#two-n">2N</a><a href="#parallel">Parallel</a><a href="#block">Block</a><a href="#isolated">Isolated parallel</a><a href="#distributed">Distributed</a><a href="#math">Math</a><a href="#practice">Practice</a></nav>
+
+<style>dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 36px;margin:20px 0 0}dt{font-weight:800;font-size:18px}dd{margin:2px 0 0}.path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 8px}.path li{background:var(--soft);padding:10px 14px;font-weight:600;margin:0}.path li:nth-child(3){background:var(--y);color:#111}</style>
+<section id="words"><div class="in">
+<h2>First, learn eight words</h2>
+<p>Imagine helpers carrying heavy boxes. The boxes are the computers' need for power. The helpers are UPS units. If a box touches the floor, the computers turn off.</p>
+<p>In every drawing, the blue level and the percentage show how hard a UPS is working, not how much battery is left. Tap the buttons to break things.</p>
+<ol class="path" aria-label="Path of power"><li>Utility or generator</li><li>Switchgear</li><li>UPS (this lesson)</li><li>PDU</li><li>Rack</li></ol>
+<dl>
+<div><dt>N</dt><dd>The helpers you need to carry everything, with no spare.</dd></div>
+<div><dt>UPS</dt><dd>A helper with stored energy. It holds the load during the gap between losing utility power and the generators taking over.</dd></div>
+<div><dt>Bus</dt><dd>A big metal power strip. Many things connect to it.</dd></div>
+<div><dt>Dual-corded</dt><dd>A computer with two power plugs. It can live on either one.</dd></div>
+<div><dt>STS (static transfer switch)</dt><dd>A very fast switch with two inputs. If one goes bad, it moves to the other in a few milliseconds, so computers don't notice.</dd></div>
+<div><dt>Choke (reactor)</dt><dd>A coil that acts like a stretchy cord. It lets normal power sharing through but slows a huge rush of fault current.</dd></div>
+<div><dt>Single point of failure</dt><dd>One thing that turns the computers off if it breaks.</dd></div>
+<div><dt>Load step</dt><dd>A sudden jump in load, like someone dropping a box in your arms.</dd></div>
+</dl></div></section>
+
+<style>
+.sys .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 48px;align-items:start}
+.sys:nth-of-type(even){background:var(--soft)}figure{margin:0}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+figcaption{font-weight:600;min-height:5em}.say{background:var(--y);color:#111;padding:16px 18px;margin:18px 0 0}.say p{margin:4px 0 0}
+.w{fill:none;stroke-width:3.5;stroke:var(--live)}.w.live{stroke-dasharray:9 4;animation:f 1s linear infinite}.w.ready{stroke-width:2}.w.dead{stroke:var(--dead);stroke-dasharray:2 6;stroke-width:2.5}.w.bad{stroke:var(--bad);stroke-width:6}.w.B{stroke:var(--b)}.w.C{stroke:var(--c)}.w.dead.B,.w.dead.C{stroke:var(--dead)}
+.halo{fill:none;stroke-width:10;stroke:var(--bg)}.sys:nth-of-type(even) .halo{stroke:var(--soft)}@keyframes f{to{stroke-dashoffset:-13}}
+</style>
+<section class="sys" id="two-n"><div class="in"><div>
+<h2>2N: two complete teams</h2>
+<p>Team A can carry every box alone. So can Team B. On a normal day they share, so each works at half strength or less. If all of Team A goes home sick, Team B carries everything.</p>
+<h3>Why people like it</h3><p>The two sides share nothing. You can shut down one whole side for repair and the computers stay on. During that repair, though, you have no spare left.</p>
+<h3>Weak spot</h3><p>It costs the most, because you buy everything twice. And it only works if each computer really has one plug in A and one in B.</p>
+<div class="say"><h3>Say this at sign-off</h3><p>"2N is two independent systems, each sized for 100% of the load. Each side stays at or below 50%, so either one can carry everything if the other fails."</p></div></div>
+<figure data-s="twoN"></figure></div></section>
+
+<section class="sys" id="parallel"><div class="in"><div>
+<h2>N+1 parallel: everyone lifts one table</h2>
+<p>Four friends can lift the table. You bring five. All five lift together, so each does a little less. If one lets go, the other four still hold it.</p>
+<h3>Why people like it</h3><p>Only one extra unit to buy, and everyone shares the work evenly.</p>
+<h3>Weak spot</h3><p>There is only one table. All units feed the same bus, so if the bus breaks, five healthy UPS units can't help. Try the second button.</p>
+<div class="say"><h3>Say this at sign-off</h3><p>"The modules share the load on one common output bus, with one more than we need. We can lose any one module. The common bus is the single point of failure."</p></div></div>
+<figure data-s="par"></figure></div></section>
+
+<section class="sys" id="block"><div class="in"><div>
+<h2>N+1 block: a player on the bench</h2>
+<p>Each player carries their own box. One substitute sits on the bench, warmed up but carrying nothing. When a player gets hurt, the substitute runs in and grabs that box. That's why it's also called a "catcher" system.</p>
+<h3>Why people like it</h3><p>The players don't share a bus, so one bad block doesn't pull down the others. Each one can work close to 100%.</p>
+<h3>Weak spot</h3><p>The STS must switch correctly, and the substitute goes from 0% to full work in an instant. One substitute can't catch two full boxes.</p>
+<div class="say"><h3>Say this at sign-off</h3><p>"Each primary block feeds its own load. One unloaded reserve block backs them all up through static transfer switches. It relies on the STS and on the reserve accepting a full load step."</p></div></div>
+<figure data-s="blk"></figure></div></section>
+
+<section class="sys" id="isolated"><div class="in"><div>
+<h2>N+1 isolated parallel: friends tied with stretchy cords</h2>
+<p>Each friend carries their own box, and everyone is tied to a ring with a stretchy cord. If one friend gets tired, the others pull through the cords and hold that box up. If one friend falls hard, the cord stretches, so the others aren't yanked down.</p>
+<h3>Why people like it</h3><p>You get sharing like parallel, but without one bus that can kill everything. It's often used with rotary UPS (a spinning flywheel instead of only batteries).</p>
+<h3>Weak spot</h3><p>It's harder to control and protect. More to understand means more ways to make a mistake.</p>
+<div class="say"><h3>Say this at sign-off</h3><p>"Each UPS feeds its own load bus, and the buses connect to a ring through chokes. The chokes let units share load but limit fault current, so a fault on one bus stays there."</p></div></div>
+<figure data-s="iso"></figure></div></section>
+
+<section class="sys" id="distributed"><div class="in"><div>
+<h2>Distributed: every box has two handles</h2>
+<p>Three friends, three boxes. Every box has two handles, held by two different friends: A and B, B and C, C and A. If A lets go, B and C each already have a hand on A's boxes. Nobody has to run in.</p>
+<h3>Why people like it</h3><p>Nearly as tough as 2N but with less equipment. No separate bench player; the spare is spread across everyone.</p>
+<h3>Weak spot</h3><p>Balance. If someone plugs too many computers into the A and B pair, then B gets overloaded when A fails, even if the total looks fine.</p>
+<div class="say"><h3>Say this at sign-off</h3><p>"Three or more independent systems, with each dual-corded load fed from a different pair. If one fails, its load spreads over the others. With three systems, each stays at or below 66.7%."</p></div></div>
+<figure data-s="dis"></figure></div></section>
+
+<style>#math{background:#111;color:#fff}#math .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}#math button{background:#111;color:#fff;border-color:#fff}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.row b{font-size:26px;min-width:3.2em;text-align:center}.row span{flex:1 0 100%}.bar{height:38px;background:#333;margin:4px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}.bar i.o{background:#ff5a6a}#verdict{font-size:20px;font-weight:800}.tx{font-size:20px;display:block;margin:6px 0 16px}
+.cmp{list-style:none;padding:0;margin:0}.cmp li{margin:0 0 12px;max-width:none}</style>
+<section id="math"><div class="in"><div>
+<h2>One math trick covers most questions</h2>
+<p>When helpers share, the work of the one who left is split among the rest. With <b>S</b> systems at the same load:</p>
+<span class="tx" data-t="\text{new load}=\text{old load}\times\frac{S}{S-1}">new load = old load × S ÷ (S − 1)</span>
+<p>Turn it around to find the most you may load each one before a failure:</p>
+<span class="tx" data-t="\text{max load}=\frac{S-1}{S}\times 100\%">max load = (S − 1) ÷ S × 100%</span>
+<p>This works for 2N (S = 2), parallel, isolated parallel and balanced distributed. Block is the exception: primaries don't share, so the reserve simply picks up the failed block's load.</p></div>
+<div><h3>Try it: one system fails</h3>
+<div class="row"><span>Number of systems, S</span><button id="sm" aria-label="Fewer systems">−</button><b id="sv">3</b><button id="sp" aria-label="More systems">+</button></div>
+<div class="row"><span>Load on each before the failure</span><button id="lm" aria-label="Less load">−5</button><b id="lv">60%</b><button id="lp" aria-label="More load">+5</button></div>
+<div>Load on each survivor</div><div class="bar"><i id="fill"></i></div><p id="verdict" aria-live="polite"></p>
+<h3>Highest safe load per unit</h3>
+<ul class="cmp"><li>2N: 50%<div class="bar"><i style="width:50%"></i></div></li><li>Distributed, 3 systems: 66.7%<div class="bar"><i style="width:66.7%"></i></div></li><li>Distributed, 4 systems: 75%<div class="bar"><i style="width:75%"></i></div></li><li>Parallel, 4+1: 80%<div class="bar"><i style="width:80%"></i></div></li><li>Block primary: up to 100% (reserve at 0%)<div class="bar"><i style="width:100%"></i></div></li></ul>
+<p>These are the math limits. Your site will set lower ones for safety margin.</p></div></div></section>
+
+<style>details{border-top:2px solid #111;padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;line-height:1.35}details p{padding-bottom:10px}#practice .in{max-width:820px}</style>
+<section class="y" id="practice"><div class="in">
+<h2>Practice out loud</h2>
+<p>Say your answer before you tap. If you can do all fourteen without peeking, you know this topic.</p>
+<div id="qa"></div></div></section>
+
+<section id="site"><div class="in"><h2>Find these at your own site</h2>
+<p>An examiner will ask about your building, and this page can't know it. Look at the one-line diagram and fill in the answers.</p>
+<ul><li>Which of the five systems do we have? Is it the same for every hall?</li><li>How many units, what size in kW, and what is N?</li><li>What load percentage is each one at now, and what limit does the site allow?</li><li>Where are the single points of failure?</li><li>If there are STS units, which source is preferred for each?</li><li>Which procedure covers taking one unit out, and who approves it?</li></ul>
+<h3>The same idea for cooling (CDUs)</h3>
+<p>CDUs use the same words. If four CDUs are needed and five feed one shared liquid loop, that's N+1 parallel. The shared pipe plays the part of the shared bus: a big leak there can affect everyone, so isolation valves matter. One difference is that a server normally has two power plugs but only one liquid loop.</p></div></section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>{
+const T=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const W=(d,c='live',h)=>(h?`<path class="halo" d="${d}"/>`:'')+`<path class="w ${c}" d="${d}"/>`;
+const D=(x,y,c='live')=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--${c})"/>`;
+// battery: centre x, name, load %, or null when broken
+const U=(x,n,p,w=58)=>{const l=x-w/2,h=p===null?0:Math.min(p,100)*.6,o=p>100.5;
+return T(x,14,n)+`<rect x="${x-10}" y="20" width="20" height="6" fill="var(--ink)"/><rect x="${l}" y="26" width="${w}" height="60" fill="var(--bg)"/><rect x="${l}" y="${86-h}" width="${w}" height="${h}" fill="var(--${o?'badfill':'fill'})"/><rect x="${l}" y="26" width="${w}" height="60" fill="none" stroke="var(--${p===null||o?'bad':'ink'})" stroke-width="2.5"/>`+(p===null?`<path d="M${l+8} 34L${l+w-8} 78M${l+w-8} 34L${l+8} 78" stroke="var(--bad)" stroke-width="5"/>`:T(x,61,Math.round(p)+'%'))};
+const R=(x,y,n,on,w=62)=>{let s=`<rect x="${x-w/2}" y="${y}" width="${w}" height="46" rx="3" fill="#111" stroke="var(--${on?'ink':'bad'})" stroke-width="2.5"/>`;for(let i=0;i<3;i++)s+=`<rect x="${x-w/2+7}" y="${y+8+i*12}" width="${w-14}" height="6" fill="${on?'#ffd21f':'#444'}"/>`;return s+T(x,y+63,n+(on?'':' OFF'))};
+const st=(dead,extra='')=>(dead?'dead ':'live ')+extra;
+const X=[48,136,224,312];
+const S={
+twoN:{b:['Normal','Break UPS A','Take B out for repair'],c:['Each side is at 50%. Both plugs share the work.','A is gone. B jumps from 50% to 100% and the computers stay on.','Same result: A carries 100%. The computers are safe, but there is no spare until B returns.'],
+ d(s){const a=s!=1,b=s!=2;return U(95,'UPS A',a?(b?50:100):null,70)+U(265,'UPS B',b?(a?50:100):null,70)+W('M95 88V128',st(!a))+W('M265 88V128',st(!b))+W('M50 130H140',a?'':'dead')+W('M220 130H310',b?'':'dead')+T(50,148,'Bus A','start')+T(310,148,'Bus B','end')+W('M95 132V215H146',st(!a))+W('M265 132V215H214',st(!b))+T(88,186,'Plug A','end')+T(272,186,'Plug B','start')+R(180,192,'Computers',1,66)}},
+par:{b:['Normal','Break UPS 1','Break the shared bus'],c:['4+1: four are needed, five share. Each does 80%.','Four are left and each does 100%. The computers stay on, but the spare is used up.','All five UPS units are healthy, but there is no path to the computers. This is the single point of failure.'],
+ d(s){let o='';for(let i=0;i<5;i++){const x=40+i*70,k=s==1&&!i;o+=U(x,'UPS '+(i+1),k?null:s==2?0:s?100:80,54)+W(`M${x} 88V136`,st(k||s==2))}return o+W('M12 138H348',s==2?'bad':'')+T(12,160,s==2?'Shared bus: broken':'One shared bus','start')+W('M180 140V192',st(s==2))+R(180,192,'Computers',s!=2,90)}},
+blk:{b:['Normal','Break UPS 1','Break UPS 1 and 2','Break STS 1'],c:['Each primary carries its own load at 90%. The reserve waits at 0%.','STS 1 switches over. The reserve jumps from 0% to 90%. Loads 2 and 3 never notice.','Two loads land on one reserve: 180%. That is too much. The drawing shows the worst case, where both loads drop. The design covers one failure, not two.','UPS 1 is fine, but this switch is the only way in, so Load 1 goes off. Giving a dual-corded load two different STS feeds removes that weak spot.'],
+ d(s){const n=s==1?1:s==2?2:0;let o=W('M312 88V135H58',n?(s==2?'bad':'live'):'ready')+T(350,154,'Reserve bus','end');for(let i=0;i<3;i++){const x=X[i],k=i<n,q=s==3&&!i,on=!q&&!(s==2&&k);o+=U(x,'UPS '+(i+1),k?null:q?0:90)+W(`M${x-10} 88V168`,st(k||q),1)+W(`M${x+10} 135V168`,k?(s==2?'bad':'live'):'ready')+D(x+10,135)+W(`M${x} 194V214`,st(!on))+`<rect x="${x-24}" y="168" width="48" height="26" fill="var(--bg)" stroke="var(--${q?'bad':'ink'})" stroke-width="2.5"/>`+T(x,186,q?'broken':'STS '+(i+1))+R(x,214,'Load '+(i+1),on)}return o+U(312,'Reserve',n*90)}},
+iso:{b:['Normal','Break UPS 1','Short circuit on bus 1','Lose the ring'],c:['3+1: four units, each at 75%. Little power flows in the ring because everyone is balanced.','Units 2, 3 and 4 push power through the ring and choke 1 to hold up Load 1. Each goes to 100%.','Breakers cut bus 1 off. The chokes limit the fault current, so buses 2, 3 and 4 stay up. Load 1 loses this feed and needs a second plug from another bus.','Each UPS keeps feeding its own bus at 75%. The computers stay on, but sharing is gone, so there is no backup until the ring returns.'],
+ d(s){const rg=s==3?'bad':s==1?'live':'ready';let o=`<rect class="w ${rg}" x="16" y="172" width="328" height="22" rx="10"/>`+T(100,188,'ring bus')+T(92,149,'choke');X.forEach((x,i)=>{const k=!i,u=s==1&&k,f=s==2&&k,ch=s==3||f?'dead':s==1?'':'ready';o+=U(x,'UPS '+(i+1),u?null:f?0:s==1?100:75)+W(`M${x} 88V113`,st(u||f))+W(`M${x-30} 115H${x+30}`,f?'bad':'')+W(`M${x-16} 117V126q12 4 0 9q12 4 0 9q12 4 0 9V172`,ch)+W(`M${x+16} 117V214`,st(f),1)+R(x,214,'Load '+(i+1),!f)});return o}},
+dis:{b:['Normal','Break A','Break A and B'],c:['Three systems at 67%. Follow the lines: each load has two plugs from two different systems.','B picks up all of the A+B load. C picks up all of the A+C load. Each goes from 67% to 100%.','The A+B load lost both plugs and is off. C would need 133%, so it is overloaded and the other loads are at risk too.'],
+ d(s){const a=s<1,b=s<2,A=st(!a),B=st(!b,'B'),C=s==2?'bad':'live C';
+ return U(60,'System A',a?66.7:null,70)+U(180,'System B',b?(a?66.7:100):null,70)+U(300,'System C',s==2?133:s?100:66.7,70)
+ +W('M60 88V125',A)+W('M48 125H288',A)+W('M48 125V204',A)+W('M192 161H312',C)+W('M300 88V161',C)+W('M288 125V204',A,1)+W('M180 88V143',B,1)+W('M72 143H180',B)+W('M72 143V204',B)+W('M168 143V204',B)+W('M192 161V204',C)+W('M312 161V204',C)
+ +R(60,204,'Load A+B',s<2,70)+R(180,204,'Load B+C',1,70)+R(300,204,'Load A+C',1,70)}}};
+document.querySelectorAll('figure[data-s]').forEach(f=>{const m=S[f.dataset.s];f.innerHTML='<div></div><div class="btns">'+m.b.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')+'</div><figcaption aria-live="polite"></figcaption>';
+const go=i=>{f.firstChild.innerHTML=`<svg viewBox="0 0 360 284" role="img" aria-label="${m.b[i]}: ${m.c[i]}">${m.d(i)}</svg>`;f.querySelector('figcaption').textContent=m.c[i];f.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});go(0)});
+
+let s=3,l=60;const $=i=>document.getElementById(i),calc=()=>{const n=l*s/(s-1),t=+n.toFixed(1),o=t>100;$('sv').textContent=s;$('lv').textContent=l+'%';$('fill').style.width=Math.min(n,100)+'%';$('fill').className=o?'o':'';$('verdict').textContent=t+'%. '+(o?'Overloaded: the design no longer protects you.':t==100?'It holds, with nothing left over.':'It holds.')};
+$('sm').onclick=()=>{s=Math.max(2,s-1);calc()};$('sp').onclick=()=>{s=Math.min(8,s+1);calc()};$('lm').onclick=()=>{l=Math.max(5,l-5);calc()};$('lp').onclick=()=>{l=Math.min(100,l+5);calc()};calc();
+
+const Q=[
+['What does N mean?','The amount of equipment needed to carry the full load, with no spare.'],
+['What is the difference between N+1 and 2N?','N+1 adds one spare unit. 2N adds a complete second system. If N is 4 units, N+1 is 5 units and 2N is 8.'],
+['In 2N, why must each side stay at or below 50%?','One side may have to carry everything. If both are at 60%, the survivor would see 120% and overload.'],
+['What is the single point of failure in an N+1 parallel system?','The common output bus (and shared controls). Extra UPS modules do not help if the shared path is broken.'],
+['How is block redundant different from parallel redundant?','In parallel, all modules share the load on one bus all the time. In block, each primary carries its own load and the reserve sits unloaded until an STS transfers to it.'],
+['In a block system, a primary at 90% fails. What does the reserve see?','A sudden load step from 0% to 90%, after the STS transfers.'],
+['What do the chokes do in isolated parallel?','They let units share load through the ring but limit fault current, so a short circuit on one bus does not collapse the others.'],
+['Isolated parallel: UPS 1 fails. How does Load 1 stay on?','The other units feed Load 1’s bus through the ring and choke 1.'],
+['Three distributed systems at 60%. One fails. What happens?','60 × 3 ÷ 2 = 90% on each survivor. It holds, if the loads are balanced across the pairs.'],
+['Same system, now at 70%. One fails.','70 × 3 ÷ 2 = 105%. The survivors overload. The limit for three systems is 66.7%.'],
+['Parallel 4+1 at 80% each. You take one out for repair. Then another fails.','After the first, four units run at 100%: N, with no spare. After the second, three units would need about 133%, so the load is at risk of dropping. That is why redundancy matters most during maintenance.'],
+['Is a 2N system safe if a server has only one plug?','No. That server depends on one side only. It needs a second plug, or an STS feeding it from both sides.'],
+['What do you check before taking a unit out of service?','That the remaining units can carry the load within site limits, there are no active alarms or other work on the backup path, the loads really have both feeds, and the procedure is approved. Then follow your site’s procedure step by step.'],
+['Which system is best?','It depends. 2N gives the strongest separation but costs the most. Distributed gets close with less equipment but needs careful balancing. N+1 designs cost less, and each has its own weak spot: the shared bus, the STS, or complex controls.']];
+$('qa').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+if(self.katex)document.querySelectorAll('.tx').forEach(e=>katex.render(e.dataset.t,e,{throwOnError:false}));
+}</script></body></html>
